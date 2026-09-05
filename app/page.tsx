@@ -81,9 +81,9 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const chooseAnswer = (label: string) => {
-    if (!activeQuestion || (mode === 'practice' && answers[activeQuestion.id])) return;
-    setAnswers((value) => ({ ...value, [activeQuestion.id]: label }));
+  const chooseAnswer = (label: string, question = activeQuestion) => {
+    if (!question || (mode === 'practice' && answers[question.id])) return;
+    setAnswers((value) => ({ ...value, [question.id]: label }));
   };
 
   const setSectionAndAmount = (value: Section) => {
@@ -181,23 +181,29 @@ export default function Home() {
     );
   }
 
-  const selected = activeQuestion ? answers[activeQuestion.id] : undefined;
-  const revealed = mode === 'practice' && Boolean(selected);
   const progress = quiz.length ? Math.round((answeredCount / quiz.length) * 100) : 0;
   return (
     <main className="quiz-page">
       <header className="quiz-topbar"><button className="quiz-brand" onClick={() => setScreen('home')}><BookOpenCheck /><b>Ôn Tập</b></button><div className="quiz-title"><strong>{mode === 'exam' ? 'Bài thi thử' : 'Ôn tập theo chủ đề'}</strong><span>{section} · {quiz.length} câu</span></div><div className={`timer ${remaining < 300 ? 'warning' : ''}`}><Clock3 /><span>{mode === 'exam' ? formatTime(remaining) : 'Tự do'}</span></div></header>
       <div className="quiz-progress"><span style={{ width: `${progress}%` }} /></div>
       <div className="quiz-layout">
-        <section className="question-panel">
-          <div className="question-meta"><span>Câu {current + 1} / {quiz.length}</span><span className="topic-pill">{activeQuestion.section}</span><button className={flags.includes(activeQuestion.id) ? 'flagged' : ''} onClick={() => setFlags((value) => value.includes(activeQuestion.id) ? value.filter((id) => id !== activeQuestion.id) : [...value, activeQuestion.id])}><Flag /> Đánh dấu</button></div>
-          <h1>{activeQuestion.prompt}</h1>
-          <div className="answer-list">{activeQuestion.options.map((option) => { const chosen = selected === option.label; const correct = option.label === activeQuestion.answer; const state = revealed ? correct ? 'correct' : chosen ? 'wrong' : '' : chosen ? 'chosen' : ''; return <button key={option.label} className={`answer-option ${state}`} onClick={() => chooseAnswer(option.label)}><span className="option-letter">{option.label}</span><span>{option.text}</span><span className="option-status">{revealed && correct ? <Check /> : revealed && chosen ? <X /> : chosen ? <Check /> : null}</span></button>; })}</div>
-          {revealed && <div className={`explanation ${selected === activeQuestion.answer ? 'correct' : 'wrong'}`}><div>{selected === activeQuestion.answer ? <CheckCircle2 /> : <XCircle />}<b>{selected === activeQuestion.answer ? 'Chính xác!' : `Chưa đúng. Đáp án là ${activeQuestion.answer}.`}</b></div><p>{activeQuestion.explanation}</p></div>}
-          <div className="question-footer"><Button variant="outline" size="lg" disabled={current === 0} onClick={() => setCurrent((value) => value - 1)}><ChevronLeft /> Câu trước</Button>{current === quiz.length - 1 ? <Button size="lg" onClick={submitQuiz}>Hoàn thành <Check /></Button> : <Button size="lg" onClick={() => setCurrent((value) => value + 1)}>Câu tiếp <ChevronRight /></Button>}</div>
+        <section className="question-feed">
+          <div className="exam-banner"><div><span>{mode === 'exam' ? 'ĐỀ THI TRẮC NGHIỆM' : 'BÀI ÔN TẬP'}</span><h1>Tin học ứng dụng</h1><p>{section} · {quiz.length} câu · Chọn một đáp án đúng cho mỗi câu</p></div><div className="banner-progress"><strong>{progress}%</strong><span>Hoàn thành</span></div></div>
+          {quiz.map((question, index) => {
+            const selected = answers[question.id];
+            const revealed = mode === 'practice' && Boolean(selected);
+            return <article className="question-card" id={`question-${question.id}`} key={question.id}>
+              <div className="question-meta"><span className="question-number">Câu {index + 1}</span><span className="topic-pill">{question.section}</span><button className={flags.includes(question.id) ? 'flagged' : ''} onClick={() => setFlags((value) => value.includes(question.id) ? value.filter((id) => id !== question.id) : [...value, question.id])}><Flag /> Đánh dấu</button></div>
+              <h2>{question.prompt}</h2>
+              <div className="answer-list">{question.options.map((option) => { const chosen = selected === option.label; const correct = option.label === question.answer; const state = revealed ? correct ? 'correct' : chosen ? 'wrong' : '' : chosen ? 'chosen' : ''; return <button key={option.label} className={`answer-option ${state}`} onClick={() => chooseAnswer(option.label, question)}><span className="option-letter">{option.label}</span><span>{option.text}</span><span className="option-status">{revealed && correct ? <Check /> : revealed && chosen ? <X /> : chosen ? <Check /> : null}</span></button>; })}</div>
+              {revealed && <div className={`explanation ${selected === question.answer ? 'correct' : 'wrong'}`}><div>{selected === question.answer ? <CheckCircle2 /> : <XCircle />}<b>{selected === question.answer ? 'Chính xác!' : `Chưa đúng. Đáp án là ${question.answer}.`}</b></div><p>{question.explanation}</p></div>}
+            </article>;
+          })}
+          <div className="feed-finish"><CheckCircle2 /><div><b>Bạn đã xem hết bài</b><span>Kiểm tra lại các câu còn trống trước khi nộp.</span></div><Button onClick={submitQuiz}>Nộp bài</Button></div>
         </section>
-        <aside className="question-map"><div className="map-heading"><div><LayoutGrid /><b>Phiếu trả lời</b></div><span>{answeredCount}/{quiz.length}</span></div><div className="map-legend"><span><i className="answered" />Đã làm</span><span><i className="flagged" />Đánh dấu</span></div><div className="map-grid">{quiz.map((question, index) => <button key={question.id} aria-label={`Đến câu ${index + 1}`} className={`${answers[question.id] ? 'answered' : ''} ${flags.includes(question.id) ? 'flagged' : ''} ${current === index ? 'current' : ''}`} onClick={() => setCurrent(index)}>{index + 1}</button>)}</div><div className="map-summary"><span><b>{answeredCount}</b> Đã trả lời</span><span><b>{quiz.length - answeredCount}</b> Chưa làm</span></div>{mode === 'exam' && <Button className="submit-button" variant="outline" onClick={submitQuiz}>Nộp bài</Button>}</aside>
+        <aside className="question-map"><div className="map-heading"><div><LayoutGrid /><b>Phiếu trả lời</b></div><span>{answeredCount}/{quiz.length}</span></div><div className="map-legend"><span><i className="answered" />Đã làm</span><span><i className="flagged" />Đánh dấu</span></div><div className="map-grid">{quiz.map((question, index) => <button key={question.id} aria-label={`Đến câu ${index + 1}`} className={`${answers[question.id] ? 'answered' : ''} ${flags.includes(question.id) ? 'flagged' : ''}`} onClick={() => { setCurrent(index); document.getElementById(`question-${question.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{index + 1}</button>)}</div><div className="map-summary"><span><b>{answeredCount}</b> Đã trả lời</span><span><b>{quiz.length - answeredCount}</b> Chưa làm</span></div><Button className="submit-button" onClick={submitQuiz}>Nộp bài</Button></aside>
       </div>
+      <div className="mobile-submit"><span><b>{answeredCount}/{quiz.length}</b> câu đã làm</span><Button onClick={submitQuiz}>Nộp bài</Button></div>
     </main>
   );
 }
