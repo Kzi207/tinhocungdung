@@ -17,6 +17,19 @@ const sections: { name: Section; count: number; tone: string; icon: typeof FileQ
 ];
 
 const shuffle = <T,>(values: T[]) => [...values].sort(() => Math.random() - 0.5);
+const randomizeQuiz = (pool: QuizQuestion[], count: number): QuizQuestion[] =>
+  shuffle(pool).slice(0, count).map((question) => {
+    const randomizedOptions = shuffle(question.options).map((option, index) => ({
+      originalLabel: option.label,
+      label: 'ABCD'[index],
+      text: option.text,
+    }));
+    return {
+      ...question,
+      options: randomizedOptions.map(({ label, text }) => ({ label, text })),
+      answer: randomizedOptions.find((option) => option.originalLabel === question.answer)?.label ?? question.answer,
+    };
+  });
 const formatTime = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 
 export default function Home() {
@@ -59,7 +72,7 @@ export default function Home() {
   const startQuiz = () => {
     const pool = section === 'Tất cả' ? questions : questions.filter((question) => question.section === section);
     const count = Math.min(amount, pool.length);
-    const selected = mode === 'exam' ? shuffle(pool).slice(0, count) : pool.slice(0, count);
+    const selected = randomizeQuiz(pool, count);
     setQuiz(selected);
     setAnswers({});
     setFlags([]);
@@ -118,7 +131,7 @@ export default function Home() {
         const selectedMode = value.mode as Mode;
         const pool = selectedSection === 'Tất cả' ? questions : questions.filter((question) => question.section === selectedSection);
         const selectedAmount = Math.min(value.amount as number, pool.length);
-        const selectedQuestions = selectedMode === 'exam' ? shuffle(pool).slice(0, selectedAmount) : pool.slice(0, selectedAmount);
+        const selectedQuestions = randomizeQuiz(pool, selectedAmount);
         setMode(selectedMode); setSection(selectedSection); setAmount(selectedAmount); setQuiz(selectedQuestions); setAnswers({}); setFlags([]); setCurrent(0); setRemaining(Math.max(10 * 60, Math.ceil(selectedQuestions.length * 45))); setScreen('quiz');
         return { status: 'started', mode: selectedMode, section: selectedSection, questionCount: selectedQuestions.length };
       },
