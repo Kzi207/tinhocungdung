@@ -175,7 +175,10 @@ export default function Home() {
             <Button className="start-button" size="lg" onClick={startQuiz}>Bắt đầu ngay <ArrowRight /></Button>
           </div>
         </section>
-        <footer>Nguồn câu hỏi: Nội dung ôn tập lý thuyết THUD · Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</footer>
+        <footer>
+          <p>Nguồn câu hỏi: Nội dung ôn tập lý thuyết THUD · Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</p>
+          <p className="mt-2 text-xs font-medium text-slate-600">© Bản quyền thuộc về Khánh Duy 2026</p>
+        </footer>
       </main>
     );
   }

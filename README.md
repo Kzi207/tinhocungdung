@@ -2,7 +2,7 @@
 
 Website ôn tập và thi thử học phần Tin học ứng dụng với 140 câu hỏi trắc nghiệm về Hệ điều hành, Microsoft Word và LaTeX.
 
-[Mở website ôn tập](https://on-tap-tin-hoc-ung-dung.toi05022020.workers.dev/)
+[Mở website ôn tập](https://tinhocungdung.khanhduy.id.vn/)
 
 ## Tính năng
 
@@ -10,7 +10,6 @@ Website ôn tập và thi thử học phần Tin học ứng dụng với 140 c�
 - **Thi thử:** Làm bài có giới hạn thời gian, nhận điểm và xem lại các câu trả lời sai sau khi nộp.
 - **Chọn nội dung:** Luyện theo từng chủ đề hoặc chọn tất cả chủ đề, với số lượng câu phù hợp.
 
-Ngân hàng câu hỏi dựa trên tài liệu [Nội dung ôn tập lý thuyết THUD](./NoiDungOnTapLyThuyet-THUD.pdf) của Trường Đại học Kỹ thuật - Công nghệ Cần Thơ.
 
 ## Chạy trên máy cá nhân
 
