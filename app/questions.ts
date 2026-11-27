@@ -1036,7 +1036,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 42,
     "section": "Hệ điều hành",
-    "prompt": "Một cửa hàng công nghệ giới thiệu 4 sản phẩm phần mềm gồm: Debian, macOS, Win- dows 11 và Adobe Photoshop. Nếu cần chọn ra phần mềm không có chức năng quản lý và điều phối hoạt động của máy tính , đáp án nào là phù hợp nhất?",
+    "prompt": "Một cửa hàng công nghệ giới thiệu 4 sản phẩm phần mềm gồm: Debian, macOS, Windows 11 và Adobe Photoshop. Nếu cần chọn ra phần mềm không có chức năng quản lý và điều phối hoạt động của máy tính , đáp án nào là phù hợp nhất?",
     "options": [
       {
         "label": "A",
@@ -2411,7 +2411,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 97,
     "section": "LaTeX",
-    "prompt": "Phát biểu nào sau đây phản ánh đúng nhất triết lý soạn thảo của L TEX?",
+    "prompt": "Phát biểu nào sau đây phản ánh đúng nhất triết lý soạn thảo của LaTeX?",
     "options": [
       {
         "label": "A",
@@ -2431,12 +2431,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "D",
-    "explanation": "Đáp án đúng là D."
+    "explanation": ""
   },
   {
     "id": 98,
     "section": "LaTeX",
-    "prompt": "Trong cách tiếp cận hệ thống của L TEX, bước compile giữ vai trò nào trong chu trình source → compile → output ?",
+    "prompt": "Trong cách tiếp cận hệ thống của LaTeX, bước compile giữ vai trò nào trong chu trình source → compile → output ?",
     "options": [
       {
         "label": "A",
@@ -2456,12 +2456,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong mô hình làm việc source → compile → output của L TEX, bước compile có nhiệm vụ đọc và xử lý mã nguồn .tex , thực hiện các thao tác như phân tích cấu trúc, đánh số tự động và cập nhật tham chiếu, từ đó sinh ra tài liệu hoàn chỉnh ở dạng đầu ra (thường là file PDF)"
+    "explanation": "Trong mô hình làm việc source → compile → output của LaTeX, bước compile có nhiệm vụ đọc và xử lý mã nguồn .tex , thực hiện các thao tác như phân tích cấu trúc, đánh số tự động và cập nhật tham chiếu, từ đó sinh ra tài liệu hoàn chỉnh ở dạng đầu ra (thường là file PDF)"
   },
   {
     "id": 99,
     "section": "LaTeX",
-    "prompt": "Trong cách tiếp cận hệ thống của L TEX, thành phần source giữ vai trò nào trong chu trình source → compile → output ?",
+    "prompt": "Trong cách tiếp cận hệ thống của LaTeX, thành phần source giữ vai trò nào trong chu trình source → compile → output ?",
     "options": [
       {
         "label": "A",
@@ -2481,12 +2481,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong cách tiếp cận hệ thống của L TEX, source là điểm khởi đầu của toàn bộ quá trình xử lý tài liệu. Thành phần này thường là các file .tex , chứa nội dung văn bản, cấu trúc logic và các chỉ dẫn trình bày. Hệ thống L TEX sử dụng source làm đầu vào cho quá trình biên dịch, từ đó sinh ra tài liệu đầu ra. Do đó, source không phải là sản phẩm cuối cùng, cũng không phải file trung gian hay khuôn mẫu định dạng."
+    "explanation": "Trong cách tiếp cận hệ thống của LaTeX, source là điểm khởi đầu của toàn bộ quá trình xử lý tài liệu. Thành phần này thường là các file .tex , chứa nội dung văn bản, cấu trúc logic và các chỉ dẫn trình bày. Hệ thống LaTeX sử dụng source làm đầu vào cho quá trình biên dịch, từ đó sinh ra tài liệu đầu ra. Do đó, source không phải là sản phẩm cuối cùng, cũng không phải file trung gian hay khuôn mẫu định dạng."
   },
   {
     "id": 100,
     "section": "LaTeX",
-    "prompt": "Trong cách tiếp cận hệ thống của L TEX, thành phần output có ý nghĩa gì trong chu trình source → compile → output ?",
+    "prompt": "Trong cách tiếp cận hệ thống của LaTeX, thành phần output có ý nghĩa gì trong chu trình source → compile → output ?",
     "options": [
       {
         "label": "A",
@@ -2494,7 +2494,7 @@ export const questions: QuizQuestion[] = [
       },
       {
         "label": "B",
-        "text": "Là giai đoạn xử lý và phân tích mã nguồn trong hệ thống L TEX."
+        "text": "Là giai đoạn xử lý và phân tích mã nguồn trong hệ thống LaTeX."
       },
       {
         "label": "C",
@@ -2506,12 +2506,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "D",
-    "explanation": "Trong mô hình xử lý tài liệu của L TEX, output là kết quả cuối cùng của toàn bộ chu trình source → compile → output . Thành phần này thể hiện tài liệu đã được xử lý đầy đủ về cấu trúc, đánh số và trình bày, thường được xuất ra dưới dạng file PDF để phục vụ việc đọc, in ấn hoặc phát hành. Vì vậy, output không phải là mã nguồn, quá trình xử lý hay file trung gian."
+    "explanation": "Trong mô hình xử lý tài liệu của LaTeX, output là kết quả cuối cùng của toàn bộ chu trình source → compile → output . Thành phần này thể hiện tài liệu đã được xử lý đầy đủ về cấu trúc, đánh số và trình bày, thường được xuất ra dưới dạng file PDF để phục vụ việc đọc, in ấn hoặc phát hành. Vì vậy, output không phải là mã nguồn, quá trình xử lý hay file trung gian."
   },
   {
     "id": 101,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây phân biệt đúng vai trò của Engine so với Package ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây phân biệt đúng vai trò của Engine so với Package ?",
     "options": [
       {
         "label": "A",
@@ -2531,12 +2531,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong hệ thống L TEX, engine là thành phần cốt lõi chịu trách nhiệm đọc và xử lý mã nguồn .tex , từ đó sinh ra tài liệu đầu ra. Các engine như pdfLaTeX , XeLaTeX hay LuaLaTeX quyết định cách xử lý font, ký tự và quá trình biên dịch. Ngược lại, package chỉ đóng vai trò mở rộng hoặc bổ sung chức năng cho engine, không thể thay thế vai trò xử lý trung tâm của engine. Vì vậy, engine không phải là gói mở rộng mà là bộ máy nền tảng của hệ thống L TEX."
+    "explanation": "Trong hệ thống LaTeX, engine là thành phần cốt lõi chịu trách nhiệm đọc và xử lý mã nguồn .tex , từ đó sinh ra tài liệu đầu ra. Các engine như pdfLaTeX , XeLaTeX hay LuaLaTeX quyết định cách xử lý font, ký tự và quá trình biên dịch. Ngược lại, package chỉ đóng vai trò mở rộng hoặc bổ sung chức năng cho engine, không thể thay thế vai trò xử lý trung tâm của engine. Vì vậy, engine không phải là gói mở rộng mà là bộ máy nền tảng của hệ thống LaTeX."
   },
   {
     "id": 102,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây mô tả đúng vai trò của Package ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây mô tả đúng vai trò của Package ?",
     "options": [
       {
         "label": "A",
@@ -2548,20 +2548,20 @@ export const questions: QuizQuestion[] = [
       },
       {
         "label": "C",
-        "text": "Package là gói mở rộng dùng để bổ sung chức năng cho hệ thống L TEX."
+        "text": "Package là gói mở rộng dùng để bổ sung chức năng cho hệ thống LaTeX."
       },
       {
         "label": "D",
-        "text": "Package là thành phần bắt buộc phải có để biên dịch mọi tài liệu L TEX."
+        "text": "Package là thành phần bắt buộc phải có để biên dịch mọi tài liệu LaTeX."
       }
     ],
     "answer": "C",
-    "explanation": "Trong hệ thống L TEX, package là các gói mở rộng được sử dụng để bổ sung những chức năng mà hệ thống mặc định chưa cung cấp, chẳng hạn như hỗ trợ công thức, chèn hình ảnh, điều chỉnh bố cục hoặc tạo môi trường mới. Package hoạt động trên nền tảng của engine và không thay thế vai trò xử lý trung tâm của engine. Ngoài ra, không phải mọi tài liệu L TEX đều cần đến package , mà chỉ sử dụng khi có nhu cầu cụ thể."
+    "explanation": "Trong hệ thống LaTeX, package là các gói mở rộng được sử dụng để bổ sung những chức năng mà hệ thống mặc định chưa cung cấp, chẳng hạn như hỗ trợ công thức, chèn hình ảnh, điều chỉnh bố cục hoặc tạo môi trường mới. Package hoạt động trên nền tảng của engine và không thay thế vai trò xử lý trung tâm của engine. Ngoài ra, không phải mọi tài liệu LaTeX đều cần đến package , mà chỉ sử dụng khi có nhu cầu cụ thể."
   },
   {
     "id": 103,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây mô tả đúng vai trò của document class ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây mô tả đúng vai trò của document class ?",
     "options": [
       {
         "label": "A",
@@ -2581,12 +2581,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong hệ thống L TEX, document class đóng vai trò là khung xương của tài liệu, xác định loại tài liệu (như article , report , book ), cấu trúc cấp cao (chương, mục) và cách đánh số tương ứng. Document class không trực tiếp xử lý mã nguồn như engine và cũng không phải là gói mở rộng như package , mà là thành phần nền tảng quyết định hình thức tổ chức tổng thể của tài liệu."
+    "explanation": "Trong hệ thống LaTeX, document class đóng vai trò là khung xương của tài liệu, xác định loại tài liệu (như article , report , book ), cấu trúc cấp cao (chương, mục) và cách đánh số tương ứng. Document class không trực tiếp xử lý mã nguồn như engine và cũng không phải là gói mở rộng như package , mà là thành phần nền tảng quyết định hình thức tổ chức tổng thể của tài liệu."
   },
   {
     "id": 104,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class article ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class article ?",
     "options": [
       {
         "label": "A",
@@ -2606,12 +2606,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong L TEX, article là lớp tài liệu dùng cho các văn bản ngắn như bài báo, bài tập hoặc tiểu luận. Đặc điểm quan trọng của article là không hỗ trợ lệnh \\chapter , do đó cấp cấu trúc cao nhất trong tài liệu là \\section . Vì vậy, article không phù hợp cho các tài liệu nhiều chương như đồ án, luận văn hay giáo trình."
+    "explanation": "Trong LaTeX, article là lớp tài liệu dùng cho các văn bản ngắn như bài báo, bài tập hoặc tiểu luận. Đặc điểm quan trọng của article là không hỗ trợ lệnh \\chapter , do đó cấp cấu trúc cao nhất trong tài liệu là \\section . Vì vậy, article không phù hợp cho các tài liệu nhiều chương như đồ án, luận văn hay giáo trình."
   },
   {
     "id": 105,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class report ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class report ?",
     "options": [
       {
         "label": "A",
@@ -2631,12 +2631,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong L TEX, report là lớp tài liệu được sử dụng cho các báo cáo dài, đồ án môn học hoặc khóa luận. Đặc điểm quan trọng của report là hỗ trợ lệnh \\chapter , cho phép tổ chức nội dung theo chương và mục một cách rõ ràng. Tuy nhiên, report không được thiết kế chuyên biệt cho việc in hai mặt như book ."
+    "explanation": "Trong LaTeX, report là lớp tài liệu được sử dụng cho các báo cáo dài, đồ án môn học hoặc khóa luận. Đặc điểm quan trọng của report là hỗ trợ lệnh \\chapter , cho phép tổ chức nội dung theo chương và mục một cách rõ ràng. Tuy nhiên, report không được thiết kế chuyên biệt cho việc in hai mặt như book ."
   },
   {
     "id": 106,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class book ?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây mô tả đúng đặc điểm của Document class book ?",
     "options": [
       {
         "label": "A",
@@ -2656,12 +2656,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "D",
-    "explanation": "Trong L TEX, book là lớp tài liệu có cấu trúc đầy đủ nhất, được thiết kế cho các tài liệu dài như giáo trình, sách hoặc luận văn. Book hỗ trợ lệnh \\chapter và thường đi kèm các tùy chọn như in hai mặt, chia chương rõ ràng và tổ chức tài liệu theo chuẩn xuất bản. Vì vậy, book là lựa chọn phù hợp cho các tài liệu học thuật dài và phức tạp."
+    "explanation": "Trong LaTeX, book là lớp tài liệu có cấu trúc đầy đủ nhất, được thiết kế cho các tài liệu dài như giáo trình, sách hoặc luận văn. Book hỗ trợ lệnh \\chapter và thường đi kèm các tùy chọn như in hai mặt, chia chương rõ ràng và tổ chức tài liệu theo chuẩn xuất bản. Vì vậy, book là lựa chọn phù hợp cho các tài liệu học thuật dài và phức tạp."
   },
   {
     "id": 107,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để mở rộng khả năng soạn thảo công thức toán học so với hệ thống mặc định, gói nào sau đây thường được sử dụng?",
+    "prompt": "Trong LaTeX, để mở rộng khả năng soạn thảo công thức toán học so với hệ thống mặc định, gói nào sau đây thường được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -2686,7 +2686,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 108,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để soạn thảo tài liệu tiếng Việt với bảng mã Unicode, gói nào sau đây thường được sử dụng?",
+    "prompt": "Trong LaTeX, để soạn thảo tài liệu tiếng Việt với bảng mã Unicode, gói nào sau đây thường được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -2706,12 +2706,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Gói vntex cung cấp các thiết lập cần thiết để soạn thảo tài liệu tiếng Việt trong L TEX, bao gồm font và bảng mã phù hợp. Các gói như inputenc hoặc babel chỉ hỗ trợ một phần việc mã hóa hoặc ngôn ngữ, không chuyên biệt cho tiếng Việt."
+    "explanation": "Gói vntex cung cấp các thiết lập cần thiết để soạn thảo tài liệu tiếng Việt trong LaTeX, bao gồm font và bảng mã phù hợp. Các gói như inputenc hoặc babel chỉ hỗ trợ một phần việc mã hóa hoặc ngôn ngữ, không chuyên biệt cho tiếng Việt."
   },
   {
     "id": 109,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để chèn và điều chỉnh hình ảnh trong tài liệu, gói nào sau đây thường được sử dụng?",
+    "prompt": "Trong LaTeX, để chèn và điều chỉnh hình ảnh trong tài liệu, gói nào sau đây thường được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -2736,7 +2736,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 110,
     "section": "LaTeX",
-    "prompt": "Gói nào sau đây trong L TEX được sử dụng để tạo liên kết trong mục lục, tham chiếu và URL?",
+    "prompt": "Gói nào sau đây trong LaTeX được sử dụng để tạo liên kết trong mục lục, tham chiếu và URL?",
     "options": [
       {
         "label": "A",
@@ -2756,12 +2756,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "D",
-    "explanation": "Gói hyperref được dùng để tạo các liên kết nội bộ và bên ngoài trong tài liệu L TEX, bao gồm mục lục, tham chiếu chéo và địa chỉ URL. Gói này thường được đặt ở cuối phần preamble để tránh xung đột."
+    "explanation": "Gói hyperref được dùng để tạo các liên kết nội bộ và bên ngoài trong tài liệu LaTeX, bao gồm mục lục, tham chiếu chéo và địa chỉ URL. Gói này thường được đặt ở cuối phần preamble để tránh xung đột."
   },
   {
     "id": 111,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để thiết lập kích thước trang và lề trang một cách linh hoạt, gói nào sau đây thường được sử dụng?",
+    "prompt": "Trong LaTeX, để thiết lập kích thước trang và lề trang một cách linh hoạt, gói nào sau đây thường được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -2786,7 +2786,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 112,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để tạo bảng có độ rộng tự động giãn theo chiều ngang trang, gói nào sau đây thường được sử dụng?",
+    "prompt": "Trong LaTeX, để tạo bảng có độ rộng tự động giãn theo chiều ngang trang, gói nào sau đây thường được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -2811,7 +2811,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 113,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, thứ bậc các lệnh cấu trúc nào sau đây là đúng?",
+    "prompt": "Trong hệ thống LaTeX, thứ bậc các lệnh cấu trúc nào sau đây là đúng?",
     "options": [
       {
         "label": "A",
@@ -2831,12 +2831,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong L TEX, các lệnh cấu trúc được tổ chức theo thứ bậc từ lớn đến nhỏ. Lệnh \\chapter dùng để chia nội dung lớn, \\section chia các chủ đề trong chương, và \\subsection dùng để chia nhỏ hơn nữa. Do đó, thứ bậc đúng là \\chapter > \\section > \\subsection ."
+    "explanation": "Trong LaTeX, các lệnh cấu trúc được tổ chức theo thứ bậc từ lớn đến nhỏ. Lệnh \\chapter dùng để chia nội dung lớn, \\section chia các chủ đề trong chương, và \\subsection dùng để chia nhỏ hơn nữa. Do đó, thứ bậc đúng là \\chapter > \\section > \\subsection ."
   },
   {
     "id": 114,
     "section": "LaTeX",
-    "prompt": "Cấu trúc nào sau đây không tuân thủ đúng thứ bậc lệnh trong L TEX?",
+    "prompt": "Cấu trúc nào sau đây không tuân thủ đúng thứ bậc lệnh trong LaTeX?",
     "options": [
       {
         "label": "A",
@@ -2856,12 +2856,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong L TEX, các lệnh cấu trúc phải tuân theo thứ bậc từ cao xuống thấp. Lệnh \\subsection chỉ được sử dụng sau khi đã có \\section . Cấu trúc sử dụng \\subsection trước \\section là sai quy tắc thứ bậc."
+    "explanation": "Trong LaTeX, các lệnh cấu trúc phải tuân theo thứ bậc từ cao xuống thấp. Lệnh \\subsection chỉ được sử dụng sau khi đã có \\section . Cấu trúc sử dụng \\subsection trước \\section là sai quy tắc thứ bậc."
   },
   {
     "id": 115,
     "section": "LaTeX",
-    "prompt": "Phát biểu nào sau đây phản ánh đúng quy tắc sử dụng lệnh \\subsection trong L TEX?",
+    "prompt": "Phát biểu nào sau đây phản ánh đúng quy tắc sử dụng lệnh \\subsection trong LaTeX?",
     "options": [
       {
         "label": "A",
@@ -2881,12 +2881,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Theo quy tắc tổ chức cấu trúc trong L TEX, các lệnh chia mục phải tuân theo thứ bậc logic. Lệnh \\subsection chỉ được sử dụng để chia nhỏ nội dung bên trong một \\section . Do đó, không được sử dụng \\subsection khi chưa có \\section ."
+    "explanation": "Theo quy tắc tổ chức cấu trúc trong LaTeX, các lệnh chia mục phải tuân theo thứ bậc logic. Lệnh \\subsection chỉ được sử dụng để chia nhỏ nội dung bên trong một \\section . Do đó, không được sử dụng \\subsection khi chưa có \\section ."
   },
   {
     "id": 116,
     "section": "LaTeX",
-    "prompt": "Trong kiến trúc file của một tài liệu L TEX, phát biểu nào sau đây mô tả đúng vai trò của main.tex ?",
+    "prompt": "Trong kiến trúc file của một tài liệu LaTeX, phát biểu nào sau đây mô tả đúng vai trò của main.tex ?",
     "options": [
       {
         "label": "A",
@@ -2906,12 +2906,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong một dự án L TEX, main.tex là file trung tâm của tài liệu, chịu trách nhiệm khai báo lớp tài liệu, nạp các cấu hình chung và gọi các file nội dung thông qua các lệnh như \\input hoặc \\include . File này là nơi thực hiện biên dịch ra tài liệu đầu ra và không được dùng để viết nội dung chi tiết của từng chương."
+    "explanation": "Trong một dự án LaTeX, main.tex là file trung tâm của tài liệu, chịu trách nhiệm khai báo lớp tài liệu, nạp các cấu hình chung và gọi các file nội dung thông qua các lệnh như \\input hoặc \\include . File này là nơi thực hiện biên dịch ra tài liệu đầu ra và không được dùng để viết nội dung chi tiết của từng chương."
   },
   {
     "id": 117,
     "section": "LaTeX",
-    "prompt": "Trong kiến trúc file của một tài liệu L TEX, phát biểu nào sau đây mô tả đúng vai trò của preamble.tex ?",
+    "prompt": "Trong kiến trúc file của một tài liệu LaTeX, phát biểu nào sau đây mô tả đúng vai trò của preamble.tex ?",
     "options": [
       {
         "label": "A",
@@ -2931,12 +2931,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong một dự án L TEX, preamble.tex là nơi tập trung các thiết lập chung cho toàn bộ tài liệu, bao gồm khai báo các gói mở rộng, cấu hình bố cục, định nghĩa lệnh và môi trường. File này được nạp trước phần nội dung và không dùng để viết các chương hay mục chi tiết. Do đó, preamble.tex đóng vai trò cấu hình hệ thống của tài liệu."
+    "explanation": "Trong một dự án LaTeX, preamble.tex là nơi tập trung các thiết lập chung cho toàn bộ tài liệu, bao gồm khai báo các gói mở rộng, cấu hình bố cục, định nghĩa lệnh và môi trường. File này được nạp trước phần nội dung và không dùng để viết các chương hay mục chi tiết. Do đó, preamble.tex đóng vai trò cấu hình hệ thống của tài liệu."
   },
   {
     "id": 118,
     "section": "LaTeX",
-    "prompt": "Trong một dự án L TEX được tổ chức thành nhiều file, lựa chọn nào sau đây mô tả đúng cách sử dụng \\input và \\include ?",
+    "prompt": "Trong một dự án LaTeX được tổ chức thành nhiều file, lựa chọn nào sau đây mô tả đúng cách sử dụng \\input và \\include ?",
     "options": [
       {
         "label": "A",
@@ -2956,12 +2956,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Trong L TEX, \\input được sử dụng để nạp trực tiếp nội dung từ các file nhỏ như mục hoặc tiểu mục, không tạo file trung gian riêng. Ngược lại, \\include thường được dùng cho các chương lớn, mỗi file được nạp sẽ có file phụ trợ riêng để hỗ trợ biên dịch từng phần. Vì vậy, trong tổ chức dự án lớn, \\input phù hợp cho các phần nhỏ, còn \\include phù hợp cho các chương độc lập."
+    "explanation": "Trong LaTeX, \\input được sử dụng để nạp trực tiếp nội dung từ các file nhỏ như mục hoặc tiểu mục, không tạo file trung gian riêng. Ngược lại, \\include thường được dùng cho các chương lớn, mỗi file được nạp sẽ có file phụ trợ riêng để hỗ trợ biên dịch từng phần. Vì vậy, trong tổ chức dự án lớn, \\input phù hợp cho các phần nhỏ, còn \\include phù hợp cho các chương độc lập."
   },
   {
     "id": 119,
     "section": "LaTeX",
-    "prompt": "Trong hệ thống L TEX, phát biểu nào sau đây phản ánh đúng nguyên tắc đánh số tự động trong tài liệu?",
+    "prompt": "Trong hệ thống LaTeX, phát biểu nào sau đây phản ánh đúng nguyên tắc đánh số tự động trong tài liệu?",
     "options": [
       {
         "label": "A",
@@ -2981,12 +2981,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Một trong những nguyên tắc quan trọng khi soạn thảo tài liệu bằng L TEX là không đánh số thủ công. Hệ thống L TEX tự động quản lý việc đánh số chương, hình, bảng và công thức, đồng thời tự động cập nhật lại các số thứ tự khi nội dung được thêm, bớt hoặc sắp xếp lại. Nguyên tắc này giúp đảm bảo tính nhất quán và giảm sai sót trong tài liệu."
+    "explanation": "Một trong những nguyên tắc quan trọng khi soạn thảo tài liệu bằng LaTeX là không đánh số thủ công. Hệ thống LaTeX tự động quản lý việc đánh số chương, hình, bảng và công thức, đồng thời tự động cập nhật lại các số thứ tự khi nội dung được thêm, bớt hoặc sắp xếp lại. Nguyên tắc này giúp đảm bảo tính nhất quán và giảm sai sót trong tài liệu."
   },
   {
     "id": 120,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, cách đặt lệnh nào sau đây có thể dẫn đến tham chiếu sai khi sử dụng \\ref cho hình hoặc bảng?",
+    "prompt": "Trong LaTeX, cách đặt lệnh nào sau đây có thể dẫn đến tham chiếu sai khi sử dụng \\ref cho hình hoặc bảng?",
     "options": [
       {
         "label": "A",
@@ -3011,7 +3011,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 121,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, hệ quả nào sau đây có thể xảy ra khi lệnh \\label được đặt không đúng vị trí trong hình, bảng hoặc công thức?",
+    "prompt": "Trong LaTeX, hệ quả nào sau đây có thể xảy ra khi lệnh \\label được đặt không đúng vị trí trong hình, bảng hoặc công thức?",
     "options": [
       {
         "label": "A",
@@ -3031,12 +3031,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "B",
-    "explanation": "Khi \\label được đặt không đúng vị trí, L TEX có thể ghi nhận sai hoặc chưa ghi nhận số thứ tự của đối tượng. Do đó, các lệnh tham chiếu như \\ref và \\pageref có thể trả về giá trị không chính xác, trong khi quá trình biên dịch vẫn diễn ra bình thường."
+    "explanation": "Khi \\label được đặt không đúng vị trí, LaTeX có thể ghi nhận sai hoặc chưa ghi nhận số thứ tự của đối tượng. Do đó, các lệnh tham chiếu như \\ref và \\pageref có thể trả về giá trị không chính xác, trong khi quá trình biên dịch vẫn diễn ra bình thường."
   },
   {
     "id": 122,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX có công thức được gán nhãn bằng lệnh \\label{eq:newton} . Để tham chiếu đến số thứ tự của công thức này trong phần nội dung văn bản, câu lệnh nào sau đây là đúng?",
+    "prompt": "Một tài liệu LaTeX có công thức được gán nhãn bằng lệnh \\label{eq:newton} . Để tham chiếu đến số thứ tự của công thức này trong phần nội dung văn bản, câu lệnh nào sau đây là đúng?",
     "options": [
       {
         "label": "A",
@@ -3056,12 +3056,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Lệnh \\ref được sử dụng để tham chiếu đến số thứ tự của đối tượng đã được gán nhãn bằng \\label . Trong khi đó, \\pageref trả về số trang chứa đối tượng, \\cite dùng cho tài liệu tham khảo, và \\number không phải là lệnh tham chiếu hợp lệ trong L TEX."
+    "explanation": "Lệnh \\ref được sử dụng để tham chiếu đến số thứ tự của đối tượng đã được gán nhãn bằng \\label . Trong khi đó, \\pageref trả về số trang chứa đối tượng, \\cite dùng cho tài liệu tham khảo, và \\number không phải là lệnh tham chiếu hợp lệ trong LaTeX."
   },
   {
     "id": 123,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, lệnh \\numberwithin được sử dụng với mục đích gì?",
+    "prompt": "Trong LaTeX, lệnh \\numberwithin được sử dụng với mục đích gì?",
     "options": [
       {
         "label": "A",
@@ -3086,7 +3086,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 124,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, vì sao gói hyperref thường được đặt ở cuối phần preamble ?",
+    "prompt": "Trong LaTeX, vì sao gói hyperref thường được đặt ở cuối phần preamble ?",
     "options": [
       {
         "label": "A",
@@ -3136,7 +3136,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 126,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để thiết lập hệ thống đánh số trang theo kiểu La mã (i, ii, iii), lệnh nào sau đây được sử dụng?",
+    "prompt": "Trong LaTeX, để thiết lập hệ thống đánh số trang theo kiểu La mã (i, ii, iii), lệnh nào sau đây được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -3156,12 +3156,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Lệnh \\pagenumbering{roman} được sử dụng để thiết lập kiểu đánh số trang theo dạng La mã thường (i, ii, iii...). Các lệnh khác không tồn tại, hoặc không có chức năng thay đổi hệ thống đánh số trang trong L TEX."
+    "explanation": "Lệnh \\pagenumbering{roman} được sử dụng để thiết lập kiểu đánh số trang theo dạng La mã thường (i, ii, iii...). Các lệnh khác không tồn tại, hoặc không có chức năng thay đổi hệ thống đánh số trang trong LaTeX."
   },
   {
     "id": 127,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để thiết lập việc đánh số công thức theo chương (ví dụ công thức (2.1), (2.2) trong Chương 2), lệnh nào sau đây cần được sử dụng?",
+    "prompt": "Trong LaTeX, để thiết lập việc đánh số công thức theo chương (ví dụ công thức (2.1), (2.2) trong Chương 2), lệnh nào sau đây cần được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -3186,7 +3186,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 128,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX sử dụng gói fancyhdr và cần hiển thị số trang ở giữa phần chân trang (footer) của tất cả các trang. Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
+    "prompt": "Một tài liệu LaTeX sử dụng gói fancyhdr và cần hiển thị số trang ở giữa phần chân trang (footer) của tất cả các trang. Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
     "options": [
       {
         "label": "A",
@@ -3211,7 +3211,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 129,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX sử dụng gói fancyhdr để tùy chỉnh header và footer. Dòng lệnh nào sau đây có thể khiến cấu hình fancyhdr không có hiệu lực?",
+    "prompt": "Một tài liệu LaTeX sử dụng gói fancyhdr để tùy chỉnh header và footer. Dòng lệnh nào sau đây có thể khiến cấu hình fancyhdr không có hiệu lực?",
     "options": [
       {
         "label": "A",
@@ -3236,7 +3236,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 130,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX sử dụng gói fancyhdr và cần hiển thị tên chương hiện tại ở phần đầu trang (header) bên trái. Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
+    "prompt": "Một tài liệu LaTeX sử dụng gói fancyhdr và cần hiển thị tên chương hiện tại ở phần đầu trang (header) bên trái. Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
     "options": [
       {
         "label": "A",
@@ -3261,7 +3261,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 131,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX sử dụng gói fancyhdr và cần hiển thị tiêu đề mục (section) hiện tại ở giữa phần chân trang (footer). Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
+    "prompt": "Một tài liệu LaTeX sử dụng gói fancyhdr và cần hiển thị tiêu đề mục (section) hiện tại ở giữa phần chân trang (footer). Câu lệnh nào sau đây thực hiện đúng yêu cầu này?",
     "options": [
       {
         "label": "A",
@@ -3286,7 +3286,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 132,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, phát biểu nào sau đây mô tả đúng cấu trúc và vai trò các tham số của lệnh \\includegraphics[...]{...} ?",
+    "prompt": "Trong LaTeX, phát biểu nào sau đây mô tả đúng cấu trúc và vai trò các tham số của lệnh \\includegraphics[...]{...} ?",
     "options": [
       {
         "label": "A",
@@ -3311,7 +3311,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 133,
     "section": "LaTeX",
-    "prompt": "Xét lệnh chèn hình sau trong L TEX: \\includegraphics[width=0.6\\textwidth, keepaspectratio]{image.png} Phát biểu nào sau đây mô tả đúng ý nghĩa của các tham số được sử dụng?",
+    "prompt": "Xét lệnh chèn hình sau trong LaTeX: \\includegraphics[width=0.6\\textwidth, keepaspectratio]{image.png} Phát biểu nào sau đây mô tả đúng ý nghĩa của các tham số được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -3361,7 +3361,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 135,
     "section": "LaTeX",
-    "prompt": "Xét đoạn mã sau trong L TEX: \\includegraphics[width=0.6\\textwidth,keepaspectratio]{image.png} \\caption{cap:system} \\label{fig:system} Để tham chiếu đến hình trên trong phần nội dung văn bản, lệnh nào sau đây cần được sử dụng?",
+    "prompt": "Xét đoạn mã sau trong LaTeX: \\includegraphics[width=0.6\\textwidth,keepaspectratio]{image.png} \\caption{cap:system} \\label{fig:system} Để tham chiếu đến hình trên trong phần nội dung văn bản, lệnh nào sau đây cần được sử dụng?",
     "options": [
       {
         "label": "A",
@@ -3381,12 +3381,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "C",
-    "explanation": "Nhãn fig:system được gán cho hình thông qua lệnh \\label . Để tham chiếu đến số thứ tự của hình trong nội dung văn bản, cần sử dụng lệnh \\ref{fig:system} . Các lệnh khác tham chiếu sai đối tượng, hoặc không có chức năng tham chiếu hình trong L TEX."
+    "explanation": "Nhãn fig:system được gán cho hình thông qua lệnh \\label . Để tham chiếu đến số thứ tự của hình trong nội dung văn bản, cần sử dụng lệnh \\ref{fig:system} . Các lệnh khác tham chiếu sai đối tượng, hoặc không có chức năng tham chiếu hình trong LaTeX."
   },
   {
     "id": 136,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để tạo danh mục tài liệu tham khảo trong khi sử dụng \\cite để trích dẫn trong nội dung, thành phần nào sau đây là cần thiết?",
+    "prompt": "Trong LaTeX, để tạo danh mục tài liệu tham khảo trong khi sử dụng \\cite để trích dẫn trong nội dung, thành phần nào sau đây là cần thiết?",
     "options": [
       {
         "label": "A",
@@ -3406,12 +3406,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "B",
-    "explanation": "Trong L TEX, danh mục tài liệu tham khảo được tạo bằng môi trường thebibliography . Gói cite chỉ có tác dụng cải thiện cách hiển thị các trích dẫn dạng số khi sử dụng lệnh \\cite , chứ không có chức năng sinh danh mục tài liệu tham khảo. Do đó, để có danh mục tài liệu tham khảo hoàn chỉnh, cần sử dụng thebibliography việc có dùng gói cite hay không."
+    "explanation": "Trong LaTeX, danh mục tài liệu tham khảo được tạo bằng môi trường thebibliography . Gói cite chỉ có tác dụng cải thiện cách hiển thị các trích dẫn dạng số khi sử dụng lệnh \\cite , chứ không có chức năng sinh danh mục tài liệu tham khảo. Do đó, để có danh mục tài liệu tham khảo hoàn chỉnh, cần sử dụng thebibliography việc có dùng gói cite hay không."
   },
   {
     "id": 137,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, lệnh \\renewcommand{\\chaptername}{...} được dùng để làm gì?",
+    "prompt": "Trong LaTeX, lệnh \\renewcommand{\\chaptername}{...} được dùng để làm gì?",
     "options": [
       {
         "label": "A",
@@ -3431,12 +3431,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "B",
-    "explanation": "Lệnh \\renewcommand{\\chaptername} được sử dụng để thay đổi tên hiển thị mặc định của chương trong L TEX, chẳng hạn đổi “Chapter” sang “Chương”. Lệnh này không ảnh hưởng đến cách đánh số, kiểu chữ hay khoảng cách trình bày của tiêu đề chương."
+    "explanation": "Lệnh \\renewcommand{\\chaptername} được sử dụng để thay đổi tên hiển thị mặc định của chương trong LaTeX, chẳng hạn đổi “Chapter” sang “Chương”. Lệnh này không ảnh hưởng đến cách đánh số, kiểu chữ hay khoảng cách trình bày của tiêu đề chương."
   },
   {
     "id": 138,
     "section": "LaTeX",
-    "prompt": "Một tài liệu L TEX có cấu hình tiêu đề chương bằng các lệnh: \\titleformat{\\chapter}{...}{...}{...}{...} \\titlespacing*{\\chapter}{...}{...}{...} nhưng khi biên dịch, L TEX báo lỗi Undefined control sequence ngay tại dòng \\titleformat{\\chapter} . Nguyên nhân hợp lý nhất của lỗi này là gì?",
+    "prompt": "Một tài liệu LaTeX có cấu hình tiêu đề chương bằng các lệnh: \\titleformat{\\chapter}{...}{...}{...}{...} \\titlespacing*{\\chapter}{...}{...}{...} nhưng khi biên dịch, LaTeX báo lỗi Undefined control sequence ngay tại dòng \\titleformat{\\chapter} . Nguyên nhân hợp lý nhất của lỗi này là gì?",
     "options": [
       {
         "label": "A",
@@ -3456,12 +3456,12 @@ export const questions: QuizQuestion[] = [
       }
     ],
     "answer": "B",
-    "explanation": "Các lệnh \\titleformat và \\titlespacing* không thuộc hệ lệnh mặc định của L TEX, mà được cung cấp bởi gói titlesec . Nếu không nạp gói này bằng lệnh \\usepackage{titlesec} , L TEX sẽ báo lỗi Undefined control sequence khi cấu hình tiêu đề chương."
+    "explanation": "Các lệnh \\titleformat và \\titlespacing* không thuộc hệ lệnh mặc định của LaTeX, mà được cung cấp bởi gói titlesec . Nếu không nạp gói này bằng lệnh \\usepackage{titlesec} , LaTeX sẽ báo lỗi Undefined control sequence khi cấu hình tiêu đề chương."
   },
   {
     "id": 139,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, để hiển thị tiêu đề chương dưới dạng “Chương 1”, “Chương 2”, . . . , người soạn thảo sử dụng lệnh \\renewcommand{\\chaptername}{Chương} . Sau khi biên dịch, nhận định nào sau đây về mục lục là đúng nhất ?",
+    "prompt": "Trong LaTeX, để hiển thị tiêu đề chương dưới dạng “Chương 1”, “Chương 2”, . . . , người soạn thảo sử dụng lệnh \\renewcommand{\\chaptername}{Chương} . Sau khi biên dịch, nhận định nào sau đây về mục lục là đúng nhất ?",
     "options": [
       {
         "label": "A",
@@ -3486,7 +3486,7 @@ export const questions: QuizQuestion[] = [
   {
     "id": 140,
     "section": "LaTeX",
-    "prompt": "Trong L TEX, người soạn thảo muốn tiêu đề chương hiển thị theo dạng Chương 1: Tên chương . Cách cấu hình nào sau đây là đúng ?",
+    "prompt": "Trong LaTeX, người soạn thảo muốn tiêu đề chương hiển thị theo dạng Chương 1: Tên chương . Cách cấu hình nào sau đây là đúng ?",
     "options": [
       {
         "label": "A",

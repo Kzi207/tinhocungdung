@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Award, BookOpenCheck, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, FileQuestion, Flag, GraduationCap, LayoutGrid, ListChecks, RotateCcw, Sparkles, Timer, X, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { questions, type QuizQuestion } from './questions';
+import { selectQuiz, sourceNote, type Mode, type QuestionOrder } from './quiz';
 
-type Mode = 'practice' | 'exam';
 type Screen = 'home' | 'quiz' | 'result';
 type Section = 'Tất cả' | QuizQuestion['section'];
 
@@ -16,25 +16,12 @@ const sections: { name: Section; count: number; tone: string; icon: typeof FileQ
   { name: 'LaTeX', count: 44, tone: 'amber', icon: GraduationCap },
 ];
 
-const shuffle = <T,>(values: T[]) => [...values].sort(() => Math.random() - 0.5);
-const randomizeQuiz = (pool: QuizQuestion[], count: number): QuizQuestion[] =>
-  shuffle(pool).slice(0, count).map((question) => {
-    const randomizedOptions = shuffle(question.options).map((option, index) => ({
-      originalLabel: option.label,
-      label: 'ABCD'[index],
-      text: option.text,
-    }));
-    return {
-      ...question,
-      options: randomizedOptions.map(({ label, text }) => ({ label, text })),
-      answer: randomizedOptions.find((option) => option.originalLabel === question.answer)?.label ?? question.answer,
-    };
-  });
 const formatTime = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
 
 export default function Home() {
   const [screen, setScreen] = useState<Screen>('home');
   const [mode, setMode] = useState<Mode>('exam');
+  const [questionOrder, setQuestionOrder] = useState<QuestionOrder>('pdf');
   const [section, setSection] = useState<Section>('Tất cả');
   const [amount, setAmount] = useState(40);
   const [quiz, setQuiz] = useState<QuizQuestion[]>([]);
@@ -47,6 +34,8 @@ export default function Home() {
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong'>('all');
 
   const activeQuestion = quiz[current];
+  const questionNumber = (question: QuizQuestion, index: number) =>
+    mode === 'practice' && questionOrder === 'pdf' ? question.id : index + 1;
   const answeredCount = Object.keys(answers).length;
   const correctCount = quiz.filter((question) => answers[question.id] === question.answer).length;
   const score = quiz.length ? Math.round((correctCount / quiz.length) * 100) : 0;
@@ -72,7 +61,7 @@ export default function Home() {
   const startQuiz = () => {
     const pool = section === 'Tất cả' ? questions : questions.filter((question) => question.section === section);
     const count = Math.min(amount, pool.length);
-    const selected = randomizeQuiz(pool, count);
+    const selected = selectQuiz(pool, count, mode, questionOrder);
     setQuiz(selected);
     setAnswers({});
     setFlags([]);
@@ -119,20 +108,22 @@ export default function Home() {
           mode: { type: 'string', enum: ['practice', 'exam'] },
           section: { type: 'string', enum: ['Tất cả', 'Hệ điều hành', 'Microsoft Word', 'LaTeX'] },
           amount: { type: 'integer', minimum: 1, maximum: 140 },
+          questionOrder: { type: 'string', enum: ['pdf', 'shuffle'], description: 'Thứ tự câu hỏi khi ôn tập, mặc định theo PDF.' },
         },
         required: ['mode', 'section', 'amount'],
         additionalProperties: false,
       },
       annotations: { readOnlyHint: false, untrustedContentHint: false },
       execute(input: unknown) {
-        const value = input as { mode?: Mode; section?: Section; amount?: number };
+        const value = input as { mode?: Mode; section?: Section; amount?: number; questionOrder?: QuestionOrder };
         if (!['practice', 'exam'].includes(value.mode ?? '') || !sections.some((item) => item.name === value.section) || !Number.isInteger(value.amount) || (value.amount ?? 0) < 1) throw new Error('Cấu hình phiên học không hợp lệ.');
         const selectedSection = value.section as Section;
         const selectedMode = value.mode as Mode;
         const pool = selectedSection === 'Tất cả' ? questions : questions.filter((question) => question.section === selectedSection);
         const selectedAmount = Math.min(value.amount as number, pool.length);
-        const selectedQuestions = randomizeQuiz(pool, selectedAmount);
-        setMode(selectedMode); setSection(selectedSection); setAmount(selectedAmount); setQuiz(selectedQuestions); setAnswers({}); setFlags([]); setCurrent(0); setRemaining(Math.max(10 * 60, Math.ceil(selectedQuestions.length * 45))); setScreen('quiz');
+        const selectedOrder = value.questionOrder === 'shuffle' ? 'shuffle' : 'pdf';
+        const selectedQuestions = selectQuiz(pool, selectedAmount, selectedMode, selectedOrder);
+        setMode(selectedMode); setQuestionOrder(selectedOrder); setSection(selectedSection); setAmount(selectedAmount); setQuiz(selectedQuestions); setAnswers({}); setFlags([]); setCurrent(0); setRemaining(Math.max(10 * 60, Math.ceil(selectedQuestions.length * 45))); setFinishedSeconds(0); setResultFilter('all'); setScreen('quiz');
         return { status: 'started', mode: selectedMode, section: selectedSection, questionCount: selectedQuestions.length };
       },
     }, { signal: lifecycle.signal })).catch(() => undefined);
@@ -144,12 +135,12 @@ export default function Home() {
       <main className="app-shell">
         <header className="topbar">
           <a className="brand" href="#" aria-label="Trang chủ Ôn Tập Tin Học"><span className="brand-mark"><BookOpenCheck /></span><span><b>Ôn Tập</b><small>Tin học ứng dụng</small></span></a>
-          <div className="header-badge"><Sparkles /> 140 câu hỏi có lời giải</div>
+          <div className="header-badge"><Sparkles /> 140 câu hỏi từ PDF</div>
         </header>
 
         <section className="hero">
           <div className="eyebrow"><span /> Ngân hàng câu hỏi học phần</div>
-          <h1>Học chắc kiến thức.<br /><em>Thi thử tự tin.</em></h1>
+          <h1><em>Tin học ứng dụng</em></h1>
           <p>Ôn tập theo từng chủ đề hoặc mô phỏng bài thi với bộ câu hỏi được biên soạn từ tài liệu môn Tin học ứng dụng.</p>
           <div className="hero-stats">
             <div><strong>140</strong><span>Câu hỏi</span></div><div><strong>3</strong><span>Chủ đề</span></div><div><strong>100%</strong><span>Có lời giải</span></div>
@@ -171,25 +162,56 @@ export default function Home() {
           </div>
 
           <div className="quiz-options">
-            <label><span>Số lượng câu</span><select value={amount} onChange={(event) => setAmount(Number(event.target.value))}>{[20, 40, 60, 100, availableCount].filter((value, index, list) => value <= availableCount && list.indexOf(value) === index).map((value) => <option key={value} value={value}>{value === availableCount ? `Tất cả (${value})` : `${value} câu`}</option>)}</select></label>
-            <div className="time-estimate"><Clock3 /><span><b>{mode === 'exam' ? `${Math.max(10, Math.ceil(Math.min(amount, availableCount) * .75))} phút` : 'Không giới hạn'}</b><small>{mode === 'exam' ? 'Thời gian dự kiến' : 'Học theo nhịp của bạn'}</small></span></div>
+            <label><span>Số lượng câu</span><select value={amount} onChange={(event) => setAmount(Number(event.target.value))}>{[...new Set([20, 40, 60, 100, availableCount, amount])].filter((value) => value <= availableCount).sort((a, b) => a - b).map((value) => <option key={value} value={value}>{value === availableCount ? `Tất cả (${value})` : `${value} câu`}</option>)}</select></label>
+            {mode === 'practice' ? (
+              <label>
+                <span>Thứ tự câu hỏi</span>
+                <select value={questionOrder} onChange={(event) => setQuestionOrder(event.target.value === 'shuffle' ? 'shuffle' : 'pdf')}>
+                  <option value="pdf">Giữ nguyên theo PDF</option>
+                  <option value="shuffle">Đảo câu hỏi</option>
+                </select>
+              </label>
+            ) : <div className="time-estimate"><Clock3 /><span><b>{Math.max(10, Math.ceil(Math.min(amount, availableCount) * .75))} phút</b><small>Thời gian dự kiến</small></span></div>}
             <Button className="start-button" size="lg" onClick={startQuiz}>Bắt đầu ngay <ArrowRight /></Button>
           </div>
         </section>
-        <footer>Nguồn câu hỏi: CauhoiOntap.pdf · Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</footer>
+        <footer>Nguồn câu hỏi: Nội dung ôn tập lý thuyết THUD · Trường Đại học Kỹ thuật - Công nghệ Cần Thơ</footer>
       </main>
     );
   }
 
   if (screen === 'result') {
-    const visible = resultFilter === 'wrong' ? quiz.filter((q) => answers[q.id] !== q.answer) : quiz;
     return (
       <main className="result-page">
         <header className="quiz-topbar"><button className="quiz-brand" onClick={() => setScreen('home')}><BookOpenCheck /><b>Ôn Tập</b></button><span>Kết quả bài làm</span></header>
         <section className="result-hero"><div className={`score-ring ${score >= 80 ? 'great' : score >= 50 ? 'okay' : 'retry'}`}><strong>{score}</strong><span>điểm</span></div><div><p className="eyebrow-text"><Award /> Hoàn thành bài thi</p><h1>{score >= 80 ? 'Làm rất tốt!' : score >= 50 ? 'Bạn đang tiến bộ!' : 'Cùng ôn lại nhé!'}</h1><p>Bạn trả lời đúng <b>{correctCount}/{quiz.length}</b> câu. Hãy xem lại phần giải thích để nhớ kiến thức lâu hơn.</p></div></section>
         <section className="result-stats"><div><CheckCircle2 /><span><strong>{correctCount}</strong> câu đúng</span></div><div><XCircle /><span><strong>{quiz.length - correctCount}</strong> câu sai</span></div><div><Clock3 /><span><strong>{formatTime(finishedSeconds)}</strong> thời gian</span></div></section>
         <div className="result-actions"><div className="filter-tabs"><button className={resultFilter === 'all' ? 'active' : ''} onClick={() => setResultFilter('all')}>Tất cả ({quiz.length})</button><button className={resultFilter === 'wrong' ? 'active' : ''} onClick={() => setResultFilter('wrong')}>Câu sai ({quiz.length - correctCount})</button></div><div><Button variant="outline" onClick={() => setScreen('home')}><ArrowLeft /> Về trang chủ</Button><Button onClick={startQuiz}><RotateCcw /> Làm lại</Button></div></div>
-        <section className="review-list">{visible.map((question) => { const isCorrect = answers[question.id] === question.answer; return <article key={question.id} className={`review-card ${isCorrect ? 'correct' : 'wrong'}`}><div className="review-number">{isCorrect ? <CheckCircle2 /> : <XCircle />} Câu {question.id} · {question.section}</div><h3>{question.prompt}</h3><div className="review-answer"><span>Bạn chọn: <b>{answers[question.id] || 'Chưa trả lời'}</b></span>{!isCorrect && <span>Đáp án đúng: <b>{question.answer}</b></span>}</div><details><summary>Xem lời giải</summary><p>{question.explanation}</p></details></article>; })}</section>
+        <section className="review-list">
+          {quiz.map((question, index) => {
+            const isCorrect = answers[question.id] === question.answer;
+            if (resultFilter === 'wrong' && isCorrect) return null;
+            const note = sourceNote(question);
+
+            return (
+              <article key={question.id} className={`review-card ${isCorrect ? 'correct' : 'wrong'}`}>
+                <div className="review-number">{isCorrect ? <CheckCircle2 /> : <XCircle />} Câu {questionNumber(question, index)} · {question.section}</div>
+                <h3>{question.prompt}</h3>
+                <div className="review-answer">
+                  <span>Bạn chọn: <b>{answers[question.id] || 'Chưa trả lời'}</b></span>
+                  {!isCorrect && <span>Đáp án đúng: <b>{question.answer}</b></span>}
+                </div>
+                {question.explanation && (
+                  <details>
+                    <summary>Xem lời giải</summary>
+                    <p>{question.explanation}</p>
+                    {note && <p role="note">{note}</p>}
+                  </details>
+                )}
+              </article>
+            );
+          })}
+        </section>
       </main>
     );
   }
@@ -206,15 +228,15 @@ export default function Home() {
             const selected = answers[question.id];
             const revealed = mode === 'practice' && Boolean(selected);
             return <article className="question-card" id={`question-${question.id}`} key={question.id}>
-              <div className="question-meta"><span className="question-number">Câu {index + 1}</span><span className="topic-pill">{question.section}</span><button className={flags.includes(question.id) ? 'flagged' : ''} onClick={() => setFlags((value) => value.includes(question.id) ? value.filter((id) => id !== question.id) : [...value, question.id])}><Flag /> Đánh dấu</button></div>
+              <div className="question-meta"><span className="question-number">Câu {questionNumber(question, index)}</span><span className="topic-pill">{question.section}</span><button className={flags.includes(question.id) ? 'flagged' : ''} onClick={() => setFlags((value) => value.includes(question.id) ? value.filter((id) => id !== question.id) : [...value, question.id])}><Flag /> Đánh dấu</button></div>
               <h2>{question.prompt}</h2>
               <div className="answer-list">{question.options.map((option) => { const chosen = selected === option.label; const correct = option.label === question.answer; const state = revealed ? correct ? 'correct' : chosen ? 'wrong' : '' : chosen ? 'chosen' : ''; return <button key={option.label} className={`answer-option ${state}`} onClick={() => chooseAnswer(option.label, question)}><span className="option-letter">{option.label}</span><span>{option.text}</span><span className="option-status">{revealed && correct ? <Check /> : revealed && chosen ? <X /> : chosen ? <Check /> : null}</span></button>; })}</div>
-              {revealed && <div className={`explanation ${selected === question.answer ? 'correct' : 'wrong'}`}><div>{selected === question.answer ? <CheckCircle2 /> : <XCircle />}<b>{selected === question.answer ? 'Chính xác!' : `Chưa đúng. Đáp án là ${question.answer}.`}</b></div><p>{question.explanation}</p></div>}
+              {revealed && <div className={`explanation ${selected === question.answer ? 'correct' : 'wrong'}`}><div>{selected === question.answer ? <CheckCircle2 /> : <XCircle />}<b>{selected === question.answer ? 'Chính xác!' : `Chưa đúng. Đáp án là ${question.answer}.`}</b></div>{question.explanation && <p>{question.explanation}</p>}{sourceNote(question) && <p role="note">{sourceNote(question)}</p>}</div>}
             </article>;
           })}
           <div className="feed-finish"><CheckCircle2 /><div><b>Bạn đã xem hết bài</b><span>Kiểm tra lại các câu còn trống trước khi nộp.</span></div><Button onClick={submitQuiz}>Nộp bài</Button></div>
         </section>
-        <aside className="question-map"><div className="map-heading"><div><LayoutGrid /><b>Phiếu trả lời</b></div><span>{answeredCount}/{quiz.length}</span></div><div className="map-legend"><span><i className="answered" />Đã làm</span><span><i className="flagged" />Đánh dấu</span></div><div className="map-grid">{quiz.map((question, index) => <button key={question.id} aria-label={`Đến câu ${index + 1}`} className={`${answers[question.id] ? 'answered' : ''} ${flags.includes(question.id) ? 'flagged' : ''}`} onClick={() => { setCurrent(index); document.getElementById(`question-${question.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{index + 1}</button>)}</div><div className="map-summary"><span><b>{answeredCount}</b> Đã trả lời</span><span><b>{quiz.length - answeredCount}</b> Chưa làm</span></div><Button className="submit-button" onClick={submitQuiz}>Nộp bài</Button></aside>
+        <aside className="question-map"><div className="map-heading"><div><LayoutGrid /><b>Phiếu trả lời</b></div><span>{answeredCount}/{quiz.length}</span></div><div className="map-legend"><span><i className="answered" />Đã làm</span><span><i className="flagged" />Đánh dấu</span></div><div className="map-grid">{quiz.map((question, index) => <button key={question.id} aria-label={`Đến câu ${questionNumber(question, index)}`} className={`${answers[question.id] ? 'answered' : ''} ${flags.includes(question.id) ? 'flagged' : ''}`} onClick={() => { setCurrent(index); document.getElementById(`question-${question.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{questionNumber(question, index)}</button>)}</div><div className="map-summary"><span><b>{answeredCount}</b> Đã trả lời</span><span><b>{quiz.length - answeredCount}</b> Chưa làm</span></div><Button className="submit-button" onClick={submitQuiz}>Nộp bài</Button></aside>
       </div>
       <div className="mobile-submit"><span><b>{answeredCount}/{quiz.length}</b> câu đã làm</span><Button onClick={submitQuiz}>Nộp bài</Button></div>
     </main>
